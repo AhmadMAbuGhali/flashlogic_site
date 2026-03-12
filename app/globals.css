@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* باليت ألوان المؤسسات: خلفية لؤلؤية نظيفة جداً */
+    --background: #fcfcfd; 
+    --foreground: #020617;
+    
+    /* ألوان البراند (Engineering Excellence Blue) */
+    /* تم الحفاظ على الأزرق القوي كونه لون الثقة والاحترافية عالمياً */
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-foreground: #ffffff;
+    
+    /* ألوان إضافية للنجاح واللمسات التقنية */
+    --success: #10b981;
+    --accent: #6366f1; /* لمسة بنفسجية تعطي عمقاً برمجياً */
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: #020617;
+      --foreground: #f8fafc;
+      --primary: #3b82f6;
+    }
+  }
+
+  * {
+    /* حدود ناعمة جداً تتماشى مع تصميم الـ Dashboard المريح */
+    @apply border-slate-200/60; 
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    /* استخدام خطوط النظام النظيفة لسرعة التحميل والأداء العالي */
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden; 
+  }
+}
+
+/* --- حركات مخصصة تعكس الدقة الهندسية --- */
+@layer utilities {
+  /* تأثير الزجاج (Glassmorphism) - يستخدم في الـ Navbar والبطاقات */
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20;
+  }
+
+  /* حركة Shimmer لتعطي انطباعاً بأن الموقع "حي" ويعمل بكفاءة */
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* تحسين شكل الـ Scrollbar ليتناسب مع الشركات التقنية الحديثة */
+::-webkit-scrollbar {
+  width: 6px; /* أنحف قليلاً لمظهر أكثر أناقة */
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-blue-500/50 transition-colors;
+}
+
+/* تخصيص لون اختيار النص ليتماشى مع لون البراند */
+::selection {
+  background-color: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+}
